@@ -1,0 +1,41 @@
+# build
+target/
+backend/**/target/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# logs
+logs/
+*.log
+
+# runtime data
+data/
+tmp/
+
+# env / secrets
+.env
+.env*.local
+*.pem
+*.key
+*.jks
+
+# APP
+app/node_modules/
+app/.expo/
+app/dist/
+app/web-build/
+app/android/
+app/ios/
+app/.kotlin/
+app/*.tsbuildinfo
+app/expo-env.d.ts
+
+# Maven
+.mvn/wrapper/maven-wrapper.jar
