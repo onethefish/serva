@@ -19,6 +19,17 @@ public interface NoteDb {
     PageData<NoteEntity> queryPage(Long userId, long pageNum, long pageSize);
 
     /**
+     * 按可选用户与关键词分页检索笔记（跨用户检索）。
+     *
+     * @param userId   用户 id；为 null 时不限用户
+     * @param keyword  标题/正文关键词；为空时不限关键词
+     * @param pageNum  页码，从 1 开始
+     * @param pageSize 每页记录数
+     * @return 分页结果
+     */
+    PageData<NoteEntity> searchPage(Long userId, String keyword, long pageNum, long pageSize);
+
+    /**
      * 按 id 查询笔记。
      *
      * @param id 笔记 id

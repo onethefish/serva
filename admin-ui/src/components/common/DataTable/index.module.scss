@@ -1,0 +1,44 @@
+.headerCellRelative {
+  position: relative;
+}
+
+.headerCellDragging {
+  opacity: 0.4;
+}
+
+.resizeHandle {
+  position: absolute;
+  top: 0;
+  right: -4px;
+  bottom: 0;
+  width: 8px;
+  cursor: col-resize;
+  user-select: none;
+  z-index: 1;
+
+  &:hover,
+  &.resizeHandleActive {
+    background: var(--ant-color-primary);
+    opacity: 0.3;
+  }
+}
+
+/* 末列手柄钳回单元格内：跨出表格右缘 4px 会使恰好撑满容器的表格出现横向滚动条 */
+:global(th.ant-table-cell:last-child) .resizeHandle {
+  right: 0;
+}
+
+.cellViewerBody {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.cellViewerText {
+  flex: 1;
+  min-width: 0;
+  max-height: 60vh;
+  overflow: auto;
+  white-space: pre-wrap;
+  word-break: break-all;
+}

@@ -82,6 +82,7 @@
 | 端 | 加载内容 |
 |----|----------|
 | APP 端 | `app` 已有页面组件和模式（`app/src/ui` Token 与基座组件） |
+| 管理端 | `admin-ui` 已有页面组件和模式（`src/App.tsx` Token、`src/components/layout/BasicLayout` 外壳、`src/components/common` 共享组件） |
 
 > 视觉基线唯一来源是对应端真实源码（Step 4.2 提取清单，稳定基线经基线快照缓存读取）；历史需求文档与历史原型不是设计依据，PRD 不设设计体系引用章节。
 

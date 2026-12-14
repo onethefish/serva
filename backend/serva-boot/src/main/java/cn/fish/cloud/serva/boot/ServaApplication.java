@@ -15,7 +15,8 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
         "cn.fish.cloud.serva.boot",
         "cn.fish.cloud.serva.infrastructure",
         "cn.fish.cloud.serva.core",
-        "cn.fish.cloud.serva.webapp"
+        "cn.fish.cloud.serva.webapp",
+        "cn.fish.cloud.serva.webadmin"
 })
 @MapperScan(basePackages = "cn.fish.cloud.serva.infrastructure.repository", markerInterface = BaseMapper.class)
 public class ServaApplication {

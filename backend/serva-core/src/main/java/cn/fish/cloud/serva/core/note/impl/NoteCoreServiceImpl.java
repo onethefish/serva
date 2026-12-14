@@ -37,6 +37,24 @@ public class NoteCoreServiceImpl implements NoteCoreService {
     }
 
     @Override
+    public PageData<NoteDTO> searchPage(Long userId, String keyword, long pageNum, long pageSize) {
+        if (pageNum < 1 || pageSize < 1 || pageSize > MAX_PAGE_SIZE) {
+            throw ExampleErrorCode.NOTE_PAGE_INVALID.toException();
+        }
+        String normalizedKeyword = keyword == null ? null : keyword.trim();
+        return noteDb.searchPage(userId, normalizedKeyword, pageNum, pageSize).map(NoteConverter::toDto);
+    }
+
+    @Override
+    public NoteDTO queryById(Long id) {
+        NoteEntity entity = id == null ? null : noteDb.queryById(id);
+        if (entity == null) {
+            throw ExampleErrorCode.NOTE_NOT_FOUND.toException();
+        }
+        return NoteConverter.toDto(entity);
+    }
+
+    @Override
     public NoteDTO queryById(Long userId, Long id) {
         requireUserId(userId);
         return NoteConverter.toDto(requireOwnedNote(userId, id));
@@ -70,6 +88,14 @@ public class NoteCoreServiceImpl implements NoteCoreService {
     public void remove(Long userId, Long id) {
         requireUserId(userId);
         requireOwnedNote(userId, id);
+        if (noteDb.remove(id) == 0) {
+            throw ExampleErrorCode.NOTE_NOT_FOUND.toException();
+        }
+    }
+
+    @Override
+    public void removeById(Long id) {
+        queryById(id);
         if (noteDb.remove(id) == 0) {
             throw ExampleErrorCode.NOTE_NOT_FOUND.toException();
         }

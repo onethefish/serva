@@ -37,5 +37,10 @@ app/.kotlin/
 app/*.tsbuildinfo
 app/expo-env.d.ts
 
+# 管理端
+admin-ui/node_modules/
+admin-ui/dist/
+admin-ui/*.tsbuildinfo
+
 # Maven
 .mvn/wrapper/maven-wrapper.jar

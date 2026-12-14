@@ -13,7 +13,8 @@ Spring Boot 3.5.7 / Java 17 多模块后端。模块职责、依赖矩阵与新�
 | `serva-starter-file` | 本地文件存储 |
 | `serva-infrastructure` | Entity/Mapper/Db，数据库唯一出口 |
 | `serva-core` | core Service、DTO、Converter、错误码 |
-| `serva-web-app` | `/api/v1/**` Controller、Request/Response |
+| `serva-web-app` | APP 端 `/api/v1/**` Controller、Request/Response |
+| `serva-web-admin` | 管理端 `/api/v1/admin/**` 无登录管理 API（无页面） |
 | `serva-boot` | 启动类、@MapperScan、application.yml |
 
 ## 运行
@@ -35,7 +36,7 @@ java -jar serva-boot/target/serva.jar
 
 ## 示例接口
 
-见根目录 [README](../README.md#示例接口)。
+见根目录 [README](../README.md#示例接口)。管理端 `/api/v1/admin/**` 固定无登录，仅本机/内部使用；鉴权放行见 `application.yml` 的 `serva.auth.exclude-paths`。
 
 ## 测试
 

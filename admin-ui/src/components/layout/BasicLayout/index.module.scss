@@ -1,0 +1,70 @@
+.layout {
+  min-height: 100vh;
+}
+
+.sider {
+  background: var(--ant-color-bg-container);
+  border-right: 1px solid var(--ant-color-split);
+  display: flex;
+  flex-direction: column;
+
+  :global(.ant-layout-sider-children) {
+    display: flex;
+    flex-direction: column;
+  }
+}
+
+.logo {
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ant-color-primary);
+  border-bottom: 1px solid var(--ant-color-split);
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.menu {
+  flex: 1;
+  border-inline-end: none !important;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.collapseBtn {
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--ant-color-text-secondary);
+  border-top: 1px solid var(--ant-color-split);
+  transition: color 0.2s;
+
+  &:hover {
+    color: var(--ant-color-primary);
+  }
+}
+
+.header {
+  background: var(--ant-color-bg-container);
+  padding: 0 24px;
+  height: 56px;
+  line-height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--ant-color-split);
+}
+
+.content {
+  margin: 16px;
+  padding: 20px;
+  background: var(--ant-color-bg-container);
+  border-radius: 8px;
+  min-height: 280px;
+  overflow: auto;
+}

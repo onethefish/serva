@@ -4,6 +4,7 @@ import cn.fish.cloud.serva.common.page.PageData;
 import cn.fish.cloud.serva.infrastructure.repository.note.NoteDb;
 import cn.fish.cloud.serva.infrastructure.repository.note.entity.NoteEntity;
 import cn.fish.cloud.serva.infrastructure.repository.note.mapper.NoteMapper;
+import cn.hutool.core.util.StrUtil;
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import org.springframework.stereotype.Repository;
@@ -26,6 +27,20 @@ public class NoteDbImpl implements NoteDb {
         Page<NoteEntity> result = noteMapper.selectPage(page,
                 Wrappers.<NoteEntity>lambdaQuery()
                         .eq(NoteEntity::getUserId, userId)
+                        .orderByDesc(NoteEntity::getCreatedAt));
+        return PageData.of(result.getRecords(), result.getCurrent(), result.getSize(), result.getTotal());
+    }
+
+    @Override
+    public PageData<NoteEntity> searchPage(Long userId, String keyword, long pageNum, long pageSize) {
+        Page<NoteEntity> page = new Page<>(pageNum, pageSize);
+        Page<NoteEntity> result = noteMapper.selectPage(page,
+                Wrappers.<NoteEntity>lambdaQuery()
+                        .eq(userId != null, NoteEntity::getUserId, userId)
+                        .and(StrUtil.isNotBlank(keyword), wrapper -> wrapper
+                                .like(NoteEntity::getTitle, keyword)
+                                .or()
+                                .like(NoteEntity::getContent, keyword))
                         .orderByDesc(NoteEntity::getCreatedAt));
         return PageData.of(result.getRecords(), result.getCurrent(), result.getSize(), result.getTotal());
     }

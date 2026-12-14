@@ -45,6 +45,7 @@ serva:
     required-type: app
     exclude-paths:
       - /api/v1/auth/**
+      - /api/v1/admin/**
       - /actuator/**
       - /error
   example:

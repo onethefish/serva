@@ -1,0 +1,8 @@
+# 本地依赖与产物不进构建上下文
+node_modules
+dist
+.git
+.idea
+*.log
+npm-debug.log*
+pnpm-debug.log*
