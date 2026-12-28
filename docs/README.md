@@ -81,10 +81,8 @@ pnpm dev
 | 技能 | 用途 |
 |---|---|
 | `dev-backend` | 后端功能开发、模块分层、编译测试 |
-| `dev-app` | APP 页面/组件/API/构建调试 |
-| `dev-admin-ui` | 管理端页面/路由/菜单/表格/API/主题 |
-| `test-app-fullstack` | 后端 + Android 模拟器/真机真实联调 |
-| `test-admin` | 管理 API 本机调试与持久化核对 |
+| `dev-app` | APP 页面/组件/API/构建调试；子技能 `test-app-fullstack` 负责后端 + Android 模拟器/真机真实联调 |
+| `dev-admin-ui` | 管理端页面/路由/菜单/表格/API/主题；子技能 `test-admin` 负责管理 API 本机调试与持久化核对 |
 | `prd-writing` | 从想法生成可评审 PRD 与 APP/管理端原型 |
 | `flow-task-assets` | 生成目标设计与开发计划 |
 | `flow-delivery` | 按功能点执行后端、前端、联调、收敛 |

@@ -1,6 +1,6 @@
 ---
 name: test-app-fullstack
-description: serva 全栈真实联调：启动 PostgreSQL 与后端，在 Android 模拟器或真机安装并启动 APP，用手机号登录，走通笔记增删改查与「我的」页，留存截图/logcat/后端日志并按端归因缺陷时使用。
+description: dev-app 子技能；serva 全栈真实联调：启动 PostgreSQL 与后端，在 Android 模拟器或真机安装并启动 APP，用手机号登录，走通笔记增删改查与「我的」页，留存截图/logcat/后端日志并按端归因缺陷时使用。
 ---
 
 # 全栈真实联调（serva）

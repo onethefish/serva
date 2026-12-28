@@ -1,6 +1,6 @@
 ---
 name: dev-admin-ui
-description: 管理端前端开发（admin-ui/）：页面、路由、菜单、表单、表格、API 客户端与主题样式；工程为 Vite + React 19 + Ant Design 6，管理 API 无登录。
+description: 管理端前端开发（admin-ui/）：页面、路由、菜单、表单、表格、API 客户端、主题样式与管理 API 本机调试；工程为 Vite + React 19 + Ant Design 6，管理 API 无登录。
 ---
 
 # 管理端前端开发
@@ -10,6 +10,10 @@ description: 管理端前端开发（admin-ui/）：页面、路由、菜单、�
 用于 `admin-ui/` 管理前端开发。页面结构、交互与信息排布必须严格遵守需求原型图（PRD 交互设计产出），前端实现同时以后端真实契约、现有页面模式和项目规范为依据。
 
 管理端是无登录的内部管理界面：菜单与路由由代码常量维护，不读数据库菜单，不引入登录、RBAC 与权限码。管理 API 位于 `backend/serva-web-admin`，路径前缀 `/api/v1/admin/`，固定无鉴权；本技能只负责页面与 API 客户端，不改管理 API 的鉴权模型。
+
+## 子技能
+
+- [test-admin](test-admin/SKILL.md)：管理 API 本机调试——在 `127.0.0.1:8080` 直连 `/api/v1/admin/` 核对请求/响应与持久化；不涉及页面、路由、菜单与权限码。
 
 ## Required References
 
@@ -22,7 +26,7 @@ description: 管理端前端开发（admin-ui/）：页面、路由、菜单、�
 - 列表页查询表单与操作按钮区必须使用共享组件 `@/components/common/ListQueryForm`、`@/components/common/ListToolbar`（规范 §3.1/§3.2），页面只声明字段，禁止用 `Card` + `Form` + `Row` + `Col` 手写布局几何
 - 列表页数据表格统一使用 `@/components/common/DataTable`（Props 与 antd `Table` 一致），禁止直接使用 antd `Table`
 - 涉及后端接口变更时，使用 `dev-backend`
-- 真实联调由 `flow-delivery` 阶段 3 承担，本 skill 不执行真实联调
+- 管理 API 本机调试按子技能 [test-admin](test-admin/SKILL.md) 执行；真实页面联调由 `flow-delivery` 阶段 3 承担，本 skill 不执行真实页面联调
 
 ## Workflow
 

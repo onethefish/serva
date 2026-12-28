@@ -1,6 +1,6 @@
 ---
 name: dev-app
-description: 开发或修改 app/ 下的安卓 APP（Expo SDK 58 / React Native 0.88）：工程结构、页面与组件、手机号登录、API 地址、类型检查/Lint/Jest、Android 模拟器与真机调试及构建时使用。
+description: 开发或修改 app/ 下的安卓 APP（Expo SDK 58 / React Native 0.88）：工程结构、页面与组件、手机号登录、API 地址、类型检查/Lint/Jest、Android 模拟器与真机调试、构建及全栈真实联调时使用。
 ---
 
 # APP 开发（app/）
@@ -8,6 +8,10 @@ description: 开发或修改 app/ 下的安卓 APP（Expo SDK 58 / React Native 
 ## Overview
 
 `app/` 是 serva 的安卓客户端：Expo SDK 58 / React Native 0.88 / TypeScript，包名 `cn.fish.cloud.serva`，应用名 `serva`。当前示例提供手机号免密登录、笔记 CRUD 与「我的」页。开发以真实后端契约、现有页面模式与 Android 运行结果为依据。
+
+## 子技能
+
+- [test-app-fullstack](test-app-fullstack/SKILL.md)：全栈真实联调——启动 PostgreSQL 与后端，在 Android 模拟器或真机安装运行 APP，按场景走查并留存截图/logcat/后端日志。
 
 ## 工程结构
 
@@ -93,7 +97,7 @@ npm test              # jest --runInBand
 1. **界定改动**：确认目标页面/组件、接口与交互；有原型时先读 `docs/需求/REQ-*/app/index.html`；
 2. **调查现状**：读 `src/app` 对应页面、组件、API 封装与类型，核对后端 Controller/DTO；
 3. **最小实现**：沿用 Token、基座组件与页面模式；新增依赖用 `npx expo install`；
-4. **增量验证**：typecheck、lint、test 全通过；界面改动在模拟器/真机实际操作；
+4. **增量验证**：typecheck、lint、test 全通过；界面改动在模拟器/真机实际操作；全栈联调按子技能 [test-app-fullstack](test-app-fullstack/SKILL.md) 执行；
 5. **交付**：说明页面行为、接口变化、验证命令、验证设备与未覆盖项。
 
 ## Completion Gate

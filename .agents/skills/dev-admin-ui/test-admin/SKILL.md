@@ -1,6 +1,6 @@
 ---
 name: test-admin
-description: serva 管理 API 调试：在本地 8080 直连 backend/serva-web-admin 的无登录管理端点，核对请求/响应与持久化；不涉及页面、路由、菜单与权限码。
+description: dev-admin-ui 子技能；serva 管理 API 调试：在本地 8080 直连 backend/serva-web-admin 的无登录管理端点，核对请求/响应与持久化；不涉及页面、路由、菜单与权限码。
 ---
 
 # 管理 API 调试
@@ -25,7 +25,7 @@ description: serva 管理 API 调试：在本地 8080 直连 backend/serva-web-a
 ## Workflow
 
 1. **定位端点**：在 `backend/serva-web-admin/src/main/java` 中检索目标 Controller（`@RestController` + `@RequestMapping("/api/v1/admin/...")`），读取方法、参数、Request / Response；不凭文档或字段名猜接口。
-2. **确认服务在跑**：按 `dev-backend` 与[项目运行规范](../../../docs/规范/项目运行规范.md)启动 `serva-boot`，确认 `curl -s http://127.0.0.1:8080/actuator/health` 返回 `UP`。未启动时先启动，不把「未运行」描述为「已通过」。
+2. **确认服务在跑**：按 `dev-backend` 与[项目运行规范](../../../../docs/规范/项目运行规范.md)启动 `serva-boot`，确认 `curl -s http://127.0.0.1:8080/actuator/health` 返回 `UP`。未启动时先启动，不把「未运行」描述为「已通过」。
 3. **直调端点**：用 curl 发请求，覆盖查询、分页、写入与异常分支；无鉴权头。示例（路径以 Controller 为准）：
    ```bash
    # 健康检查
@@ -39,7 +39,7 @@ description: serva 管理 API 调试：在本地 8080 直连 backend/serva-web-a
    curl -s "http://127.0.0.1:8080/api/v1/admin/notes/<笔记ID>"
    curl -s -X DELETE "http://127.0.0.1:8080/api/v1/admin/notes/<笔记ID>"
    ```
-4. **核对响应**：确认 HTTP 状态、统一响应结构、`code`/`message`/`traceId` 与分页 `pageParam`；写入类端点核对 `serva_note` 落库结果（逻辑删除后 `deleted=1`，按[数据库规范](../../../docs/规范/数据库规范.md)操作）。
+4. **核对响应**：确认 HTTP 状态、统一响应结构、`code`/`message`/`traceId` 与分页 `pageParam`；写入类端点核对 `serva_note` 落库结果（逻辑删除后 `deleted=1`，按[数据库规范](../../../../docs/规范/数据库规范.md)操作）。
 5. **记录证据**：保留命令、原始响应与必要的库内查询结果；失败时定位到 Controller / Core Service / SQL，不绕过实现直接改数据。
 6. **交付**：说明调用的端点、请求参数、响应结论、数据变化与未覆盖项。
 
