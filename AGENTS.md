@@ -4,7 +4,7 @@ serva 是「Spring Boot 后端 + 安卓 APP + 管理端」基础脚手架：后�
 
 当前项目处于脚手架阶段：没有生产数据与历史包袱，可以删除示例、调整结构；结构变更先修订 `docs/规范/`。
 
-交付流程不区分需求大小：一律按 `docs/规范/需求与交付流程.md` 与 `flow-*` 技能执行；`flow-delivery` 中单点实现与门禁命令由主智能体拆单后派给子智能体执行，主智能体亲自读 diff 与原始输出裁决。
+交付流程不区分需求大小：一律按 `docs/规范/需求与交付流程.md` 与 `.agents/skills/` 下对应技能执行；`flow-delivery` 中单点实现与门禁命令由主智能体拆单后派给子智能体执行，主智能体亲自读 diff 与原始输出裁决。
 
 ## 目录
 
@@ -22,7 +22,7 @@ serva 是「Spring Boot 后端 + 安卓 APP + 管理端」基础脚手架：后�
 - `app/`：Expo Router APP；`android/`、`ios/` 为生成目录，不入库。
 - `admin-ui/`：管理端前端（Vite + React 19 + Ant Design 6）；`dist/`、`node_modules/` 不入库。
 - `docs/`：规范、需求、设计；索引见 `docs/README.md`。
-- `.agents/skills/`：研发技能（`flow-*` / `dev-*` / `doc-*` / `dead-code`）。
+- `.agents/skills/`：研发技能（`prd-writing` / `flow-*` / `dev-*` / `doc-*` / `dead-code`）。
 
 ## 约定
 

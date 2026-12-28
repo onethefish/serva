@@ -1,5 +1,5 @@
 ---
-name: flow-prd
+name: prd-writing
 description: 从原始想法生成可评审的 PRD 需求文档（用例驱动 + Gherkin 验收场景 + APP/管理端原型），并沉淀系统现状说明文档供交付阶段复用；用户要求生成 PRD 或产品需求文档时使用，不含技术方案。
 ---
 

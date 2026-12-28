@@ -1,6 +1,6 @@
 # Prototype Guide（原型验证执行指南）
 
-flow-prd 步骤 4.2 APP 原型（HTML 设计稿）验证场景的执行方法。
+prd-writing 步骤 4.2 APP 原型（HTML 设计稿）验证场景的执行方法。
 
 A prototype is **throwaway code that answers a question**. The question decides the shape.
 

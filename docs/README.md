@@ -74,7 +74,7 @@ pnpm dev
 - [需求索引](需求/README.md)
 - [设计索引](设计/README.md)
 
-需求工作流由 `.agents/skills` 下的 `flow-*` 技能执行：`flow-prd` 产出 PRD 与原型，`flow-task-assets` 产出目标设计与开发计划，`flow-delivery` 编排开发/联调/收敛，`flow-docs-merge` 收回合并到权威设计。
+需求工作流由 `.agents/skills` 下的技能执行：`prd-writing` 产出 PRD 与原型，`flow-task-assets` 产出目标设计与开发计划，`flow-delivery` 编排开发/联调/收敛，`flow-docs-merge` 收回合并到权威设计。
 
 ## 五、研发技能
 
@@ -85,7 +85,7 @@ pnpm dev
 | `dev-admin-ui` | 管理端页面/路由/菜单/表格/API/主题 |
 | `test-app-fullstack` | 后端 + Android 模拟器/真机真实联调 |
 | `test-admin` | 管理 API 本机调试与持久化核对 |
-| `flow-prd` | 从想法生成可评审 PRD 与 APP/管理端原型 |
+| `prd-writing` | 从想法生成可评审 PRD 与 APP/管理端原型 |
 | `flow-task-assets` | 生成目标设计与开发计划 |
 | `flow-delivery` | 按功能点执行后端、前端、联调、收敛 |
 | `flow-docs-merge` | 增量设计收回合并到权威设计 |

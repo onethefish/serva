@@ -69,7 +69,7 @@ pnpm dev
 
 ## 研发流程
 
-1. `flow-prd`：从想法生成 PRD 与 APP/管理端原型；
+1. `prd-writing`：从想法生成 PRD 与 APP/管理端原型；
 2. `flow-task-assets`：生成目标设计与开发计划；
 3. `flow-delivery`：后端开发 → 前端开发 → 真实联调 → 文档收敛；
 4. `flow-docs-merge`：把临时设计收回合并到权威设计。
