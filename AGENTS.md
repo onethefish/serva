@@ -1,6 +1,6 @@
 # 项目约定（serva）
 
-serva 是「Spring Boot 后端 + 安卓 APP + 管理端」基础脚手架：后端 `backend/`（Spring Boot 3.5.7 / Java 17）+ 安卓 APP `app/`（Expo SDK 58 / RN 0.88）+ 管理端 `admin-ui/`（Vite / React 19 / Ant Design 6）。当前内置手机号登录 + 笔记 CRUD + 文件示例 + 无登录管理 API。
+serva 是「Spring Boot 后端 + 安卓 APP + 管理端」基础脚手架：后端 `backend/`（Spring Boot 3.5.11 / Java 21）+ 安卓 APP `app/`（Expo SDK 58 / RN 0.88）+ 管理端 `admin-ui/`（Vite / React 19 / Ant Design 6）。当前内置手机号登录 + 笔记 CRUD + 文件示例 + 无登录管理 API。
 
 当前项目处于脚手架阶段：没有生产数据与历史包袱，可以删除示例、调整结构；结构变更先修订 `docs/规范/`。
 

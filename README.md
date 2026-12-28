@@ -8,7 +8,7 @@ serva 是一个可复制的「Spring Boot 后端 + 安卓 APP + 管理端」基�
 
 | 端 | 技术 |
 |---|---|
-| 后端 | Java 17 / Spring Boot 3.5.7 / MyBatis-Plus 3.5.16 / PostgreSQL 16 / Hutool / Fastjson2 / JWT / POI |
+| 后端 | Java 21 / Spring Boot 3.5.11 / MyBatis-Plus 3.5.16 / PostgreSQL 16 / Hutool / Fastjson2 / JWT / POI |
 | APP | Expo SDK 58 / React Native 0.88 / TypeScript / Expo Router |
 | 管理端 | Vite 6 / React 19 / Ant Design 6 / TypeScript / Sass |
 | 文档/流程 | Markdown 规范 + `.agents/skills` 研发技能 |

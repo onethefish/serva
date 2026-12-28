@@ -16,7 +16,7 @@ const HomePage: FC = () => (
             <Col xs={24} lg={8}>
                 <Card title="后端服务" size="small">
                     <Space direction="vertical" size={8}>
-                        <span>Spring Boot 3.5.7 / Java 17</span>
+                        <span>Spring Boot 3.5.11 / Java 21</span>
                         <span>PostgreSQL 16 + MyBatis-Plus</span>
                         <Space size={4} wrap>
                             <Tag color="blue">/api/v1/**</Tag>
