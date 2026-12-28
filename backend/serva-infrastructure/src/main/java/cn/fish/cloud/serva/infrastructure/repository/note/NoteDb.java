@@ -1,6 +1,6 @@
 package cn.fish.cloud.serva.infrastructure.repository.note;
 
-import cn.fish.cloud.serva.common.page.PageData;
+import cn.fish.cloud.serva.kit.page.PageData;
 import cn.fish.cloud.serva.infrastructure.repository.note.entity.NoteEntity;
 
 /**

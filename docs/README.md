@@ -6,12 +6,12 @@
 
 ```text
 serva/
-├── backend/                 后端 Maven 多模块工程
-│   ├── serva-dependencies/  依赖版本 BOM
-│   ├── serva-common/        公共技术能力（JWT、加解密、trace、分页、异常）
-│   ├── serva-starter-web/   Web 自动装配、统一响应/异常、鉴权、链路追踪
-│   ├── serva-starter-mybatis/ MyBatis-Plus 分页与基础配置
-│   ├── serva-starter-file/  本地文件存储
+├── backend/                 后端 Maven 多模块工程（根 pom 统一管理依赖版本）
+│   ├── serva-framework/     技术组件父工程
+│   │   ├── serva-kit/       公共技术能力（JWT、加解密、trace、分页、异常）
+│   │   ├── serva-starter-web/ Web 自动装配、统一响应/异常、鉴权、链路追踪
+│   │   ├── serva-starter-mybatis/ MyBatis-Plus 分页与基础配置
+│   │   └── serva-starter-file/ 本地文件存储
 │   ├── serva-infrastructure/ 资源访问层（数据库等唯一出口）
 │   ├── serva-core/          业务核心（跨端复用逻辑、错误码、DTO）
 │   ├── serva-web-app/       APP 端 HTTP 入口（/api/v1/**）

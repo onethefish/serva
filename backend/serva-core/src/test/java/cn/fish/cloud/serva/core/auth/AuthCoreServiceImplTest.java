@@ -1,6 +1,6 @@
 package cn.fish.cloud.serva.core.auth;
 
-import cn.fish.cloud.serva.common.exception.BusinessException;
+import cn.fish.cloud.serva.kit.exception.BusinessException;
 import cn.fish.cloud.serva.core.auth.config.AuthProperties;
 import cn.fish.cloud.serva.core.auth.entity.LoginDTO;
 import cn.fish.cloud.serva.core.auth.impl.AuthCoreServiceImpl;

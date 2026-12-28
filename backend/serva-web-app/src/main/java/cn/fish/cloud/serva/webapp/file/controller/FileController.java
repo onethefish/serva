@@ -1,6 +1,6 @@
 package cn.fish.cloud.serva.webapp.file.controller;
 
-import cn.fish.cloud.serva.common.exception.BusinessException;
+import cn.fish.cloud.serva.kit.exception.BusinessException;
 import cn.fish.cloud.serva.core.errorcode.ExampleErrorCode;
 import cn.fish.cloud.serva.core.file.FileCoreService;
 import cn.fish.cloud.serva.web.controller.BaseController;

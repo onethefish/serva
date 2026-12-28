@@ -1,6 +1,6 @@
 package cn.fish.cloud.serva.core.note.impl;
 
-import cn.fish.cloud.serva.common.page.PageData;
+import cn.fish.cloud.serva.kit.page.PageData;
 import cn.fish.cloud.serva.core.errorcode.ExampleErrorCode;
 import cn.fish.cloud.serva.core.note.NoteCoreService;
 import cn.fish.cloud.serva.core.note.entity.NoteDTO;

@@ -15,7 +15,7 @@
     <dependencies>
         <dependency>
             <groupId>cn.fish.cloud</groupId>
-            <artifactId>serva-common</artifactId>
+            <artifactId>serva-kit</artifactId>
         </dependency>
         <dependency>
             <groupId>cn.fish.cloud</groupId>

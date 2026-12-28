@@ -1,6 +1,6 @@
 ---
 name: dev-backend
-description: serva 后端功能开发（backend/serva-*）：按分层模块实现 API、领域逻辑、持久化、鉴权与文件能力，执行编译、单元测试与接口验证时使用。
+description: serva 后端功能开发（backend/）：按分层模块实现 API、领域逻辑、持久化、鉴权与文件能力，执行编译、单元测试与接口验证时使用。
 ---
 
 # serva 后端开发
@@ -13,16 +13,16 @@ description: serva 后端功能开发（backend/serva-*）：按分层模块实�
 
 | 模块 | 职责 | 允许依赖 |
 |---|---|---|
-| `serva-common` | JWT、加解密、trace、PageData、ErrorCode/BusinessException | 仅技术组件 |
-| `serva-starter-web` | 统一响应/异常、trace、鉴权、BaseController、Long→String | common |
-| `serva-starter-mybatis` | MyBatis-Plus 分页与配置 | common |
-| `serva-starter-file` | ServaFile 本地文件存储 | common |
-| `serva-infrastructure` | Entity/Mapper/Db，数据库唯一出口 | common + starter-mybatis/file |
-| `serva-core` | core Service、DTO、Converter、错误码 | infrastructure + common |
+| `serva-kit` | JWT、加解密、trace、PageData、ErrorCode/BusinessException | 仅技术组件 |
+| `serva-starter-web` | 统一响应/异常、trace、鉴权、BaseController、Long→String | serva-kit |
+| `serva-starter-mybatis` | MyBatis-Plus 分页与配置 | serva-kit |
+| `serva-starter-file` | ServaFile 本地文件存储 | serva-kit |
+| `serva-infrastructure` | Entity/Mapper/Db，数据库唯一出口 | serva-kit + starter-mybatis/file |
+| `serva-core` | core Service、DTO、Converter、错误码 | infrastructure + serva-kit |
 | `serva-web-app` | Controller、Request/Response、端 Converter | core + starter-web |
 | `serva-boot` | 启动类、@MapperScan、application.yml | 全部 |
 
-铁律：端入口不直连 Mapper/Db；core 不知道端；公共组件零业务概念。详见 `docs/规范/后端模块架构规范.md`。
+技术模块（`serva-kit`、`serva-starter-*`）统一位于 `backend/serva-framework/` 下，依赖版本由 `backend/pom.xml` 统一管理。铁律：端入口不直连 Mapper/Db；core 不知道端；公共组件零业务概念。详见 `docs/规范/后端模块架构规范.md`。
 
 ## 开发前调查
 

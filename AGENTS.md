@@ -8,11 +8,12 @@ serva 是「Spring Boot 后端 + 安卓 APP + 管理端」基础脚手架：后�
 
 ## 目录
 
-- `backend/serva-dependencies`：依赖版本 BOM。
-- `backend/serva-common`：JWT、加解密、trace、`PageData`、`ErrorCode`/`BusinessException`。
-- `backend/serva-starter-web`：统一响应/异常、trace、JWT 鉴权、BaseController、Long→String。
-- `backend/serva-starter-mybatis`：MyBatis-Plus 分页配置。
-- `backend/serva-starter-file`：本地文件存储 `ServaFile`。
+- `backend/pom.xml`：根聚合与依赖版本管理（BOM 直接在此维护，无独立 dependencies 模块）。
+- `backend/serva-framework`：技术组件父工程，聚合 `serva-kit` 与 `serva-starter-*`。
+- `backend/serva-framework/serva-kit`：JWT、加解密、trace、`PageData`、`ErrorCode`/`BusinessException`。
+- `backend/serva-framework/serva-starter-web`：统一响应/异常、trace、JWT 鉴权、BaseController、Long→String。
+- `backend/serva-framework/serva-starter-mybatis`：MyBatis-Plus 分页配置。
+- `backend/serva-framework/serva-starter-file`：本地文件存储 `ServaFile`。
 - `backend/serva-infrastructure`：Entity/Mapper/Db，数据库唯一出口。
 - `backend/serva-core`：core Service、DTO、Converter、错误码。
 - `backend/serva-web-app`：APP 端 `/api/v1/**` Controller、Request/Response。

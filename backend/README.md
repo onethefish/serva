@@ -6,8 +6,9 @@ Spring Boot 3.5.7 / Java 17 多模块后端。模块职责、依赖矩阵与新�
 
 | 模块 | 职责 |
 |---|---|
-| `serva-dependencies` | 依赖版本 BOM |
-| `serva-common` | JWT、加解密、trace、PageData、ErrorCode/BusinessException |
+| `backend/pom.xml` | 根聚合与依赖版本管理 |
+| `serva-framework` | 技术组件父工程（`serva-framework/`） |
+| `serva-kit` | JWT、加解密、trace、PageData、ErrorCode/BusinessException |
 | `serva-starter-web` | 统一响应/异常、trace、JWT 鉴权、BaseController、Long→String |
 | `serva-starter-mybatis` | MyBatis-Plus 分页与配置 |
 | `serva-starter-file` | 本地文件存储 |

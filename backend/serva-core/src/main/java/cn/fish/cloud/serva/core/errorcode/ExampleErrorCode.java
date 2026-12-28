@@ -1,7 +1,7 @@
 package cn.fish.cloud.serva.core.errorcode;
 
-import cn.fish.cloud.serva.common.exception.BusinessException;
-import cn.fish.cloud.serva.common.exception.ErrorCode;
+import cn.fish.cloud.serva.kit.exception.BusinessException;
+import cn.fish.cloud.serva.kit.exception.ErrorCode;
 import lombok.Getter;
 
 /**

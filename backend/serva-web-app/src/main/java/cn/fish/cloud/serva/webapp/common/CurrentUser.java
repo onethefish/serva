@@ -1,6 +1,6 @@
 package cn.fish.cloud.serva.webapp.common;
 
-import cn.fish.cloud.serva.common.exception.BusinessException;
+import cn.fish.cloud.serva.kit.exception.BusinessException;
 import cn.fish.cloud.serva.web.auth.AuthContext;
 import cn.fish.cloud.serva.web.response.StatusEnum;
 

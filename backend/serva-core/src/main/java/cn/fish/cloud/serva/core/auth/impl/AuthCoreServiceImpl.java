@@ -1,6 +1,6 @@
 package cn.fish.cloud.serva.core.auth.impl;
 
-import cn.fish.cloud.serva.common.jwt.JWTUtils;
+import cn.fish.cloud.serva.kit.jwt.JWTUtils;
 import cn.fish.cloud.serva.core.auth.AuthCoreService;
 import cn.fish.cloud.serva.core.auth.config.AuthProperties;
 import cn.fish.cloud.serva.core.auth.entity.LoginDTO;
