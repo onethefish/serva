@@ -90,5 +90,3 @@ pnpm dev
 | `flow-delivery` | 按功能点执行后端、前端、联调、收敛 |
 | `flow-docs-merge` | 增量设计收回合并到权威设计 |
 | `doc-writing` | Markdown 文档编写与审查 |
-| `doc-domain-modeling` | 领域术语表与 ADR |
-| `dead-code` | Java 死代码检测与清理 |

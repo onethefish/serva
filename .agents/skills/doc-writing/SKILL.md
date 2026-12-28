@@ -1,6 +1,6 @@
 ---
 name: doc-writing
-description: 编写、重构、审查或瘦身本仓库的 Markdown 文档（docs/规范、docs/设计、模块 README 等）时使用：读者优先的层级组织、一个事实只有一个归属、当前状态声音规则、操作声明事实核查与文档审计方法。需求文档格式由 prd-writing 管辖，领域术语表与 ADR 由 doc-domain-modeling 管辖，均不在本技能范围。
+description: 编写、重构、审查或瘦身本仓库的 Markdown 文档（docs/规范、docs/设计、模块 README 等）时使用：读者优先的层级组织、一个事实只有一个归属、当前状态声音规则、操作声明事实核查与文档审计方法。需求文档格式由 prd-writing 管辖，不在本技能范围。
 ---
 
 # 文档写作
@@ -57,6 +57,5 @@ description: 编写、重构、审查或瘦身本仓库的 Markdown 文档（doc
 | 内容 | 归属 |
 |------|------|
 | 需求文档格式（PRD、用例、Gherkin） | `prd-writing` |
-| 领域术语表与 ADR | `doc-domain-modeling` |
 | 联调后 dated 设计文档并入权威设计 | `flow-docs-merge`（见 docs/规范/需求与交付流程.md）|
 | 其余 Markdown（docs/规范、docs/设计、模块 README、ci/*/README.md、deploy/README.md 等） | 本技能 |

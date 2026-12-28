@@ -22,7 +22,7 @@ serva 是「Spring Boot 后端 + 安卓 APP + 管理端」基础脚手架：后�
 - `app/`：Expo Router APP；`android/`、`ios/` 为生成目录，不入库。
 - `admin-ui/`：管理端前端（Vite + React 19 + Ant Design 6）；`dist/`、`node_modules/` 不入库。
 - `docs/`：规范、需求、设计；索引见 `docs/README.md`。
-- `.agents/skills/`：研发技能（`prd-writing` / `flow-*` / `dev-*` / `doc-*` / `dead-code`）。
+- `.agents/skills/`：研发技能（`prd-writing` / `flow-*` / `dev-*` / `doc-*`）。
 
 ## 约定
 
