@@ -26,7 +26,7 @@ description: 管理端前端开发（admin-ui/）：页面、路由、菜单、�
 - 列表页查询表单与操作按钮区必须使用共享组件 `@/components/common/ListQueryForm`、`@/components/common/ListToolbar`（规范 §3.1/§3.2），页面只声明字段，禁止用 `Card` + `Form` + `Row` + `Col` 手写布局几何
 - 列表页数据表格统一使用 `@/components/common/DataTable`（Props 与 antd `Table` 一致），禁止直接使用 antd `Table`
 - 涉及后端接口变更时，使用 `dev-backend`
-- 管理 API 本机调试按子技能 [test-admin](test-admin/SKILL.md) 执行；真实页面联调由 `flow-delivery` 阶段 3 承担，本 skill 不执行真实页面联调
+- 管理 API 本机调试按子技能 [test-admin](test-admin/SKILL.md) 执行；真实页面联调由 `flow` 子技能 `flow-delivery` 阶段 3 承担，本 skill 不执行真实页面联调
 
 ## Workflow
 
@@ -37,7 +37,7 @@ description: 管理端前端开发（admin-ui/）：页面、路由、菜单、�
    - 局部修复或沿用既有模式的页面：简短计划后执行。
    - 新页面结构、跨页面交互、路由/菜单或接口契约变化：先列出页面、路由、菜单和接口映射；存在重大歧义时等待用户确认。
 5. **最小实现**：按现有风格更新 API 类型、页面和路由；列表页查询表单与操作栏直接使用 `ListQueryForm` / `ListToolbar`，页面只声明字段与业务按钮；只有确有跨页面复用时才新建公共组件。
-6. **增量验证**：每个行为切片完成后运行适用的检查——`pnpm lint`（oxlint）与 `pnpm build`（`tsc -b && vite build`，含 TypeScript 检查）；本工程无单测资产，不执行 E2E。可选在浏览器自检页面行为（关键路径和错误状态），自检不是必需门禁，不可替代 `flow-delivery` 阶段 3 真实联调的证据。涉及列表页时，对本页自查是否残留手写布局模式：`display: 'flex', alignItems: 'flex-end'`、`marginLeft: 16, marginBottom: 24`、`xs={24} lg={12} xl={8}`；出现即改用 `ListQueryForm` / `ListToolbar`。
+6. **增量验证**：每个行为切片完成后运行适用的检查——`pnpm lint`（oxlint）与 `pnpm build`（`tsc -b && vite build`，含 TypeScript 检查）；本工程无单测资产，不执行 E2E。可选在浏览器自检页面行为（关键路径和错误状态），自检不是必需门禁，不可替代 `flow` 子技能 `flow-delivery` 阶段 3 真实联调的证据。涉及列表页时，对本页自查是否残留手写布局模式：`display: 'flex', alignItems: 'flex-end'`、`marginLeft: 16, marginBottom: 24`、`xs={24} lg={12} xl={8}`；出现即改用 `ListQueryForm` / `ListToolbar`。
 7. **接口核对**：核对请求方法、路径、参数和响应与后端真实契约一致；管理 API 成功码为字符串 `"200"`，分页记录在 `data`、元数据在 `pageParam`。
 8. **交付**：说明页面行为、接口/路由/菜单变化、验证命令及未验证项。
 
@@ -127,4 +127,4 @@ description: 管理端前端开发（admin-ui/）：页面、路由、菜单、�
 | 页面/组件级覆盖全局主题 | 全局视觉变更只改 App.tsx ConfigProvider Token |
 | 直接批量替换色值重做风格 | 受控探索：先 Token 级方案确认再全局实施 |
 | 给管理端加登录、权限码或数据库菜单 | 管理端固定无登录，菜单/路由由代码常量维护 |
-| 只以构建通过证明页面可用 | 补充关键交互的浏览器自检，但不可替代 `flow-delivery` 阶段 3 联调证据 |
+| 只以构建通过证明页面可用 | 补充关键交互的浏览器自检，但不可替代 `flow` 子技能 `flow-delivery` 阶段 3 联调证据 |

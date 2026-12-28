@@ -70,9 +70,9 @@ pnpm dev
 ## 研发流程
 
 1. `prd-writing`：从想法生成 PRD 与 APP/管理端原型；
-2. `flow-task-assets`：生成目标设计与开发计划；
-3. `flow-delivery`：后端开发 → 前端开发 → 真实联调 → 文档收敛；
-4. `flow-docs-merge`：把临时设计收回合并到权威设计。
+2. `flow` 子技能 `flow-task-assets`：生成目标设计与开发计划；
+3. `flow` 子技能 `flow-delivery`：后端开发 → 前端开发 → 真实联调 → 文档收敛；
+4. `flow` 子技能 `flow-docs-merge`：把临时设计收回合并到权威设计。
 
 单点开发可直接使用 `dev-backend` / `dev-app` / `dev-admin-ui`；管理 API 调试用 `dev-admin-ui` 子技能 `test-admin`。详见[需求与交付流程](docs/规范/需求与交付流程.md)。
 
