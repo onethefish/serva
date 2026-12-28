@@ -35,6 +35,7 @@ serva 是「Spring Boot 后端 + 安卓 APP + 管理端」基础脚手架：后�
 - 错误码按 `docs/规范/错误码规范.md` 分段登记，抛 `XxxErrorCode.toException()`，Controller 不 try-catch。
 - APP 只保留手机号免密登录；API 统一走 `app/src/api/client.ts`；颜色/间距用 `useTheme()` Token。
 - 文档索引：`docs/README.md`；流程：`docs/规范/需求与交付流程.md`。
+- 需求文档在关卡 3 定稿后冻结，不回写；功能现状以 `docs/设计/` 功能级权威详细设计与源码为准。
 - 不提交 `target/`、`node_modules/`、`dist/`、`data/files/`、本地配置、密钥、日志。
 
 ## 验证命令
