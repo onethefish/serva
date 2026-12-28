@@ -20,7 +20,7 @@ serva/
 ├── app/                     安卓 APP（Expo SDK 58 / React Native 0.88 / TypeScript）
 ├── admin-ui/                管理端（Vite / React 19 / Ant Design 6 / TypeScript）
 ├── db/                      PostgreSQL 结构脚本
-├── deploy/                  docker-compose 等本地运行资产
+├── deploy/                  部署资产（docker-compose、非 Docker 打包运行脚本与 nginx 配置）
 ├── docs/                    规范、需求、设计
 └── .agents/skills/          研发技能
 ```

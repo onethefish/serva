@@ -20,7 +20,7 @@ backend/          后端 Maven 多模块工程（serva-web-app / serva-web-admin
 app/              安卓 APP 工程
 admin-ui/         管理端前端工程
 db/               PostgreSQL 结构脚本
-deploy/           docker-compose 等本地运行资产
+deploy/          部署资产（docker-compose、非 Docker 打包运行脚本与 nginx 配置）
 docs/             规范、需求、设计
 .agents/skills/   研发技能（需求、开发、联调、文档）
 ```
