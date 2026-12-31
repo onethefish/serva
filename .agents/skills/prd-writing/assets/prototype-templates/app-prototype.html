@@ -4,13 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>serva · 笔记交互示例</title>
-<!--
-  APP 交互原型模板。按 references/prototype-templates.md 生成 app/index.html。
-  功能点确认后校验 docs/designs/基线快照/app-基线快照.md 的源码锚点，按需更新。
-  目标页面始终读 app/ 真实源码，不从历史原型复制。390 × 844 机框按 1 dp = 1 px。
-  用本次用例替换全部 DEMO 数据、文案、控件与行为，保留可重放的评审操作。
-  删除模板说明，将此处换成本次基线来源清单、锚点校验结果与偏离说明。
--->
+<!-- APP 笔记交互示例，390 × 844 机框，1 dp 对应 1 px。 -->
 <style>
 * { box-sizing: border-box; }
 body, h1, h2, p { margin: 0; }
@@ -39,12 +33,7 @@ aside p { color: #535d6c; line-height: 1.85; }
 .tools button:hover { filter: brightness(.94); }
 aside small { color: #626b78; }
 
-/* 【校准槽 1】从 app/src/ui/theme.ts 逐值填入明暗两套 Token，灰色仅为未校准兜底。
-   --app-bg / card / surface2 / line ← bg / surface / surface2 / line
-   --app-ink / ink2 / ink3 ← fg / fg2 / fg3
-   --app-accent / on-accent / warn ← accent / onAccent / danger
-   --app-r-card / r-field / r-pill ← radius.card / thumb / pill
-   --app-page / gap / gap12 ← spacing.page / gap / gap12，按源码补齐其他 Token。 */
+/* 明暗主题变量对应 app/src/ui/theme.ts，示例使用中性灰。 */
 .phone {
   --bg: var(--app-bg, #f4f5f7); --card: var(--app-card, white); --field: var(--app-surface2, #e6e9ee);
   --line: var(--app-line, #dfe2e7); --ink: var(--app-ink, #222630); --ink2: var(--app-ink2, #505865);
@@ -60,7 +49,7 @@ aside small { color: #626b78; }
   --on-accent: var(--app-on-accent, #181a1e); --warn: var(--app-warn, #ff9994);
 }
 
-/* 【校准槽 2】按 app/src/app/_layout.tsx、(tabs)/_layout.tsx 与 app.json 核对外壳。 */
+/* 页面外框与导航 */
 .phone {
   width: min(390px, 100%); height: min(844px, 100dvh - 48px); min-height: 440px;
   color: var(--ink); background: var(--bg); border-radius: 36px; position: relative;
@@ -73,7 +62,7 @@ nav button { flex: 1; font-size: 11px; color: var(--ink3); }
 nav button[aria-current] { color: var(--accent); font-weight: 600; }
 svg { display: block; width: 22px; height: 22px; margin: auto; fill: none; stroke: currentColor; stroke-width: 1.7; }
 
-/* 【提取槽 2】按 app/src/components/base/ 和 src/ui/feedback.tsx 核对组件及反馈。 */
+/* 通用组件与反馈 */
 header { display: grid; grid-template-columns: 1fr 2fr 1fr; align-items: center; min-height: 52px; padding: 0 var(--page); }
 h2 { outline: none; font-size: 17px; text-align: center; font-weight: 600; grid-column: 2; }
 #back { text-align: left; font-size: 30px; }
@@ -88,8 +77,7 @@ h2 { outline: none; font-size: 17px; text-align: center; font-weight: 600; grid-
 #confirm button { width: 48%; font-weight: 600; }
 #remove, #problem { color: var(--warn); }
 
-/* 【提取槽 3】目标页面与表单。DEMO 对照 (tabs)/index.tsx、(tabs)/me.tsx、
-   notes/new.tsx、notes/[id].tsx、components/NoteForm.tsx。交付按需求替换。 */
+/* 笔记列表与表单 */
 #cards { display: grid; gap: var(--app-gap12, 12px); }
 #cards button { text-align: left; width: 100%; min-width: 0; grid-template-columns: minmax(0, 1fr); }
 #cards button:hover { box-shadow: inset 0 0 0 1px var(--ink3); }
@@ -107,7 +95,6 @@ textarea { min-height: 180px; resize: vertical; }
 #appearance button { flex: 1; border-radius: 20px; }
 #appearance [aria-pressed="true"] { color: var(--on-accent); background: var(--accent); }
 
-/* 【提取槽 4】需求专属类用 pf{需求号}- 前缀追加。 */
 @media (max-width: 760px) {
   body { flex-direction: column-reverse; justify-content: start; padding: 0; gap: 0; }
   .phone { height: min(844px, 100dvh - 72px); border-radius: 0; box-shadow: none; }
@@ -120,7 +107,7 @@ textarea { min-height: 180px; resize: vertical; }
 </style>
 </head>
 <body>
-<!-- DEMO 评审说明与操作，按本次用例替换 -->
+<!-- 演示说明和场景设置 -->
 <aside>
   <div class="brand">serva / APP 交互示例</div>
   <h1>新建和编辑笔记</h1>
@@ -187,7 +174,7 @@ textarea { min-height: 180px; resize: vertical; }
   </div>
 </main>
 <script>
-// DEMO 只使用内存数据。按本次用例一并替换初始数据、页面跳转、校验和提交分支。
+// 示例数据仅保存在内存中。
 const el = id => document.getElementById(id);
 const seed = [
   { title: '周末去湖边', content: '周六九点在南门碰面。带上野餐垫和相机，回程顺路去花市挑两盆绿植。', time: '今天 09:30' },

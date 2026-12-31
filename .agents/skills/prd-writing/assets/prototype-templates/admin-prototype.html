@@ -5,41 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>REQ-{序号}-{需求名} — 管理端交互原型</title>
 <style>
-/* =========================================================================
-   REQ-{序号}-{需求名} — 中台管理端交互原型（单文件自包含，无外部依赖）
-   -------------------------------------------------------------------------
-   基线唯一权威 = 本仓库 admin-ui/ 的真实源码。
-   docs/designs/基线快照/admin-基线快照.md 是其稳定基线快照；快照锚点在本仓库校验。
-   禁止从历史原型（docs/需求/REQ-{编号}/admin/、docs/designs/ 等）复制 Token、样式或页面结构。
-
-   使用步骤（完整协议见 .agents/skills/prd-writing/references/prototype-templates.md）：
-   ① 读 admin-ui/src/App.tsx    → 填【校准槽 1】主题 Token
-   ② 读 admin-ui/src/components/layout/BasicLayout/index.module.scss
-     + Sidebar.tsx + HeaderToolbar.tsx                    → 核对【校准槽 2】外壳尺寸
-   ③ 读 admin-ui/src/styles/global.scss → 核对外壳字体栈与底色
-   ④ 读目标页面源码 admin-ui/src/views/{目标页面} → 以真实页面骨架（筛选项/表格列/
-     页签/信息分区/操作入口）替换 DEMO 场景；改造现有页面时继承原骨架，新功能以追加
-     列/分区/页签/菜单方式嵌入并加"改造"标注
-   ⑤ 用已确认用例替换 DEMO 的页面、数据与行为，保留内联交互与重置。删除模板说明，文件头改写为本次基线来源清单。
-   未校准状态：主色呈中性灰，代表尚未读取真实源码。
-   ========================================================================= */
-
-/* ========== 校准槽（交付前必须完成；未填值时走中性灰兜底） ========== */
+/* 管理端笔记交互示例，主题与布局变量提供默认值。 */
 :root {
-  /* 【校准槽 1】主题 Token —— 唯一来源 admin-ui/src/App.tsx（ConfigProvider theme.token）
-     读取源码后取消注释逐项填入；源码未覆盖的项走 antd 默认算法，控件库已按其近似值内置 */
-  /* --cal-primary: ;   ← colorPrimary */
-  /* --cal-radius: ;    ← borderRadius（源码为无单位数字，此处填 Npx） */
-
-  /* 【校准槽 2】外壳尺寸 —— 唯一来源 BasicLayout/index.module.scss + Sidebar.tsx
-     读取源码逐项核对，与兜底值不一致时取消注释改写 */
-  /* --cal-sider-w: ;        ← 侧栏宽度（Sidebar.tsx width） */
-  /* --cal-collapsed-w: ;    ← 侧栏折叠宽度（collapsedWidth） */
-  /* --cal-header-h: ;       ← 顶栏高度 */
-  /* --cal-content-gap: ;    ← 内容区外边距 */
-  /* --cal-content-pad: ;    ← 内容卡内边距 */
-  /* --cal-content-radius: ; ← 内容卡圆角 */
-
   --p: var(--cal-primary, #49576b);
   --radius: var(--cal-radius, 6px);
   --sider-w: var(--cal-sider-w, 220px);
@@ -67,7 +34,7 @@
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html, body { height: 100%; }
 body {
-  /* 字体栈与底色来源 admin-ui/src/styles/global.scss（读取核对） */
+  /* 字体栈与底色来源 admin-ui/src/styles/global.scss */
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
   background: var(--bg); color: var(--text); font-size: 14px; line-height: 1.5714;
 }
@@ -76,7 +43,7 @@ button, input, select { font: inherit; }
 button:disabled { cursor: not-allowed; opacity: .55; }
 button:focus-visible { outline: 2px solid var(--p); outline-offset: 2px; }
 
-/* ========== 外壳：侧栏 + 顶栏 + 内容区（骨架来源 BasicLayout，尺寸走校准变量） ========== */
+/* ========== 外壳：侧栏 + 顶栏 + 内容区（骨架来源 BasicLayout，尺寸由 CSS 变量控制） ========== */
 body { display: flex; flex-direction: column; }
 .app { display: flex; flex: 1; min-height: 0; }
 .sider {
@@ -170,7 +137,7 @@ textarea.ipt { height: auto; padding: 8px 11px; resize: none; font-family: inher
 .tag.gold { color: var(--gold-tx); background: var(--gold-bg); border-color: var(--gold-bd); }
 .tag.purple { color: var(--purple-tx); background: var(--purple-bg); border-color: var(--purple-bd); }
 
-/* 改造区标注（改造现有页面时必用：改造块加标注条，新增菜单项加 NEW） */
+/* 改造区和新增菜单标注 */
 .mod-flag {
   display: inline-block; font-size: 12px; line-height: 20px; padding: 0 8px; border-radius: 4px;
   background: var(--gold-bg); border: 1px solid var(--gold-bd); color: var(--gold-tx); font-weight: 500;
@@ -236,7 +203,7 @@ textarea.ipt { height: auto; padding: 8px 11px; resize: none; font-family: inher
 .review button { border: 1px solid #ffffff66; padding: 4px 12px; background: transparent; color: inherit; border-radius: 6px; cursor: pointer; }
 .review button:focus-visible { outline-color: white; }
 
-/* DEMO 样式，交付时换成 pf{需求号}- 前缀的需求样式 */
+/* 笔记示例样式 */
 .mitem, .collapse-btn { width: 100%; border: 0; background: white; gap: 10px; }
 .mitem { padding: 12px 20px; }
 .sider.compact { width: var(--sider-collapsed-w); }
@@ -291,7 +258,7 @@ h1 { font-size: 20px; margin-bottom: 16px; }
 </style>
 </head>
 <body>
-<!-- DEMO：用目标页替换。现有笔记管理含查询、查看、删除，新增和编辑仅演示改造。 -->
+<!-- 笔记管理示例，新增和编辑仅演示改造。 -->
 <div class="app">
   <aside class="sider" id="sider">
     <div class="logo"><span>serva 管理端</span></div>
@@ -388,7 +355,7 @@ h1 { font-size: 20px; margin-bottom: 16px; }
   <button id="restart">重置演示</button>
 </footer>
 <script>
-// DEMO：只在内存中变更。交付前用需求的用例、样例数据与分支替换。
+// 示例数据仅保存在内存中。
 const byId = id => document.getElementById(id);
 const samples = [
   ['1001', '周末徒步清单', '带上雨衣、饮用水和备用鞋袜。'],
